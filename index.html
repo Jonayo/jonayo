@@ -275,6 +275,42 @@
 
   .license{ margin-top:8px; }
   .license p{ margin-top:6px; }
+  .service-details{ width:100%; }
+  .service-gallery{
+    margin-top:18px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .service-gallery figure{ margin:0; text-align:center; }
+  .service-gallery img{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:3 / 4;
+    object-fit:contain;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+  }
+  .service-gallery figcaption{
+    margin-top:6px;
+    color:var(--muted);
+    font-family:'Space Mono',monospace;
+    font-size:11.5px;
+  }
+  .service-price{
+    margin-top:18px;
+    padding:12px 16px;
+    border-left:3px solid var(--accent);
+    background:#FFF3EC;
+    border-radius:0 8px 8px 0;
+    text-align:center;
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:17px;
+    color:var(--ink);
+  }
   .cta-row{
     margin-top:14px;
     display:flex;
@@ -298,6 +334,11 @@
   .cta-btn:hover{ transform:translateY(-1px); filter:brightness(1.12); }
   .cta-mail{ background:var(--blue); box-shadow:0 4px 14px rgba(36,81,255,0.3); }
   .cta-tg{ background:#229ED9; box-shadow:0 4px 14px rgba(34,158,217,0.3); }
+  .cta-wa{ background:#25D366; box-shadow:0 4px 14px rgba(37,211,102,0.3); }
+
+  @media (max-width:480px){
+    .service-gallery{ grid-template-columns:1fr; }
+  }
 
   footer{
     text-align:center;
@@ -744,8 +785,45 @@
      intro    -> párrafo de presentación (bajo el título "¿Qué es SMARTCACHE?")
      features -> lista [{ title, text }] de 3 cajas de beneficios
      blocks   -> lista [{ heading, text }] de secciones extra
+
+   Para un servicio usá "service": { price, gallery, contactHeading,
+   contactText, buttons }. No necesita downloadUrl/downloadLabel y muestra
+   sus propios botones de contacto.
    ============================================================ */
 const POSTS = [
+  {
+    id: "servicio-limpieza-explorer",
+    version: "SERVICIO",
+    date: "2026-11-28",
+    updated: false,
+    title: "Limpieza y desinfección de explorer (32bits).exe",
+    image: "img/servicio-explorer-es.jpg", imageLarge: "img/servicio-explorer-es.jpg",
+    badges: ["SERVICIO"],
+    titleBadge: "SERVICIO",
+    introLabel: "¿Tu PC tiene este virus?",
+    intro: "Limpieza y desinfección del virus “explorer (32bits).exe” que llega con muchos programas, cracks y herramientas. Solución definitiva sin perder datos.",
+    features: [
+      { title: "Eliminación desde el origen", text: "Localizamos y eliminamos el virus desde su fuente para evitar que vuelva." },
+      { title: "Desinfección de .EXE", text: "Limpiamos los archivos ejecutables infectados sin eliminarlos." },
+      { title: "Sin perder datos", text: "Buscamos recuperar el funcionamiento de tu equipo sin formatear ni borrar tus archivos." }
+    ],
+    blocks: [
+      { heading: "El servicio incluye", text: "Limpieza completa del virus explorer (32bits).exe.\nDesinfección de archivos .EXE afectados.\nEscaneo avanzado de archivos sospechosos.\nPrevención para evitar reinfecciones." }
+    ],
+    service: {
+      price: "7 USDT",
+      gallery: [
+        { src: "img/servicio-explorer-es.jpg", alt: "Servicio de limpieza y desinfección de explorer (32 bits).exe en español" },
+        { src: "img/servicio-explorer-en.jpg", alt: "Explorer (32 bits).exe virus cleaning and disinfection service in English" }
+      ],
+      contactHeading: "CONTACTO",
+      contactText: "Contactame por WhatsApp o Telegram para coordinar el servicio.",
+      buttons: [
+        { label: "WhatsApp", cls: "cta-wa", href: "https://wa.me/541138939654?text=Hola%20Jonayo%2C%20me%20interesa%20el%20servicio%20de%20limpieza%20de%20explorer%20%2832bits%29.exe%20por%207%20USDT." },
+        { label: "Telegram", cls: "cta-tg", href: "https://t.me/Jonayogoth" }
+      ]
+    }
+  },
   {
     id: "j-downloader-apk",
     version: "V3.0.29",
@@ -958,11 +1036,26 @@ function renderFeed(){
         '</div></div>'
       : '';
 
-    const dlBtn = '<a class="download-btn" href="' + escapeHtml(post.downloadUrl) + '">' + escapeHtml(post.downloadLabel) + '</a>' +
-      (post.downloadFallback
-        ? '<div style="margin-top:10px;text-align:center;font-size:12px;opacity:.75">Si el enlace da error, ' +
-          '<a href="' + escapeHtml(post.downloadFallback) + '" style="text-decoration:underline">abrí la página de descargas</a>.</div>'
-        : '');
+    const service = post.service
+      ? '<div class="service-details">' +
+        '<div class="service-gallery">' +
+        post.service.gallery.map((g, index) => '<figure><img class="clickable" src="' + escapeHtml(g.src) + '" data-large="' + escapeHtml(g.src) + '" alt="' + escapeHtml(g.alt) + '" loading="lazy"><figcaption>' + (index === 0 ? 'Español' : 'English') + '</figcaption></figure>').join('') +
+        '</div>' +
+        '<div class="service-price">Precio: ' + escapeHtml(post.service.price) + '</div>' +
+        '<div class="license"><span class="blk-title">' + escapeHtml(post.service.contactHeading) + '</span>' +
+        '<p>' + escapeHtml(post.service.contactText) + '</p>' +
+        '<div class="cta-row">' +
+        post.service.buttons.map(b => '<a class="cta-btn ' + (b.cls || '') + '" href="' + escapeHtml(b.href) + '" target="_blank" rel="noopener">' + escapeHtml(b.label) + '</a>').join('') +
+        '</div></div></div>'
+      : '';
+
+    const action = post.service
+      ? service
+      : '<a class="download-btn" href="' + escapeHtml(post.downloadUrl) + '">' + escapeHtml(post.downloadLabel) + '</a>' +
+        (post.downloadFallback
+          ? '<div style="margin-top:10px;text-align:center;font-size:12px;opacity:.75">Si el enlace da error, ' +
+            '<a href="' + escapeHtml(post.downloadFallback) + '" style="text-decoration:underline">abrí la página de descargas</a>.</div>'
+          : '');
 
     const body = post.intro || post.features || post.blocks
       ? '<div class="post-body">' +
@@ -976,7 +1069,7 @@ function renderFeed(){
           blocks +
           license +
           '<div class="post-footer">' +
-            dlBtn +
+            action +
           '</div>' +
         '</div>'
       : '<div class="post-body">' +
@@ -988,7 +1081,7 @@ function renderFeed(){
           '<div class="post-desc" style="padding:0 24px;">' + (post.description || []).map(t => '<p>' + escapeHtml(t) + '</p>').join('') + '</div>' +
           (post.why ? '<div class="why-block" style="margin:0 24px;">' + escapeHtml(post.why) + '</div>' : '') +
           '<div class="post-footer">' +
-            dlBtn +
+            action +
           '</div>' +
         '</div>';
 
