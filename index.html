@@ -541,6 +541,27 @@
     padding:10px 16px;
   }
   .svc-wa{ margin-top:22px; text-align:center; }
+  .featured-service{
+    max-width:720px;
+    margin:0 auto;
+    padding:0 20px 40px;
+  }
+  .featured-service-head{
+    margin:0 0 18px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .featured-service-head h2{
+    font-family:'Space Mono',monospace;
+    font-size:19px;
+  }
+  .featured-service-head p{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:14px;
+  }
+  .featured-service .post{ margin-top:0; }
   .btn-wa{
     display:inline-flex;
     align-items:center;
@@ -666,6 +687,14 @@
         </a>
       </div>
     </div>
+
+    <section class="featured-service" aria-labelledby="servicio-explorer-title">
+      <div class="featured-service-head">
+        <h2 id="servicio-explorer-title">Servicio especializado</h2>
+        <p>Solución definitiva sin perder datos</p>
+      </div>
+      <div id="servicio-explorer-copy"></div>
+    </section>
 
     <div class="lic-wrap">
       <h2 class="lic-title">ACTIVACIONES / LICENCIAS</h2>
@@ -989,6 +1018,7 @@ function renderFeed(){
   sorted.forEach((post, i) => {
     const el = document.createElement('article');
     el.className = 'post';
+    el.dataset.postId = post.id;
     el.style.animationDelay = (i * 0.05) + 's';
 
     let badge = "";
@@ -1103,6 +1133,17 @@ function escapeHtml(str){
 }
 
 renderFeed();
+
+/* Copia el servicio destacado a la pestaña Servicios desde el POST original. */
+(function(){
+  var original = document.querySelector('.post[data-post-id="servicio-limpieza-explorer"]');
+  var target = document.getElementById('servicio-explorer-copy');
+  if (!original || !target) return;
+  var copy = original.cloneNode(true);
+  copy.removeAttribute('style');
+  copy.setAttribute('aria-label', 'Servicio de limpieza y desinfección de explorer (32bits).exe');
+  target.appendChild(copy);
+})();
 
 /* Pestañas Inicio / Servicios */
 (function(){
