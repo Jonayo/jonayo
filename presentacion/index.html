@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-page="presentacion">
 <head>
 <script>
 /* Sin barra final, las fotos relativas se piden en /img/ y dan 404. */
@@ -105,10 +105,15 @@ if (!/\/$/.test(location.pathname) && location.pathname.lastIndexOf('.') <= loca
   <div class="topbar-in">
     <a class="brand" href="../">JONAYO</a>
     <nav class="tabs">
-      <a class="tab" href="../">INICIO</a>
-      <a class="tab" href="../#servicios">SERVICIOS</a>
-      <span class="tab active">APP</span>
+      <a class="tab" href="../" data-i18n="nav_home">INICIO</a>
+      <a class="tab" href="../#servicios" data-i18n="nav_services">SERVICIOS</a>
+      <span class="tab active" data-i18n="nav_app">APP</span>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language / Sprache">
+      <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
   </div>
 </div>
 
@@ -118,69 +123,70 @@ if (!/\/$/.test(location.pathname) && location.pathname.lastIndexOf('.') <= loca
   <div class="head">
     <div class="chips">
       <span class="chip dark">v3.0.29</span>
-      <span class="chip hot">último</span>
+      <span class="chip hot" data-i18n="chip_latest">último</span>
       <span class="chip">APK Android</span>
-      <span class="chip">GRATIS</span>
+      <span class="chip" data-i18n="chip_free">GRATIS</span>
     </div>
     <h1>J Youtube Downloader</h1>
-    <p class="lead">Descargá videos de YouTube hasta 4K y extraé la música en MP3. Reproductor con cola, favoritos y ecualizador, música en segundo plano y modo offline, sin anuncios.</p>
+    <p class="lead" data-i18n="lead">Descargá videos de YouTube hasta 4K y extraé la música en MP3. Reproductor con cola, favoritos y ecualizador, música en segundo plano y modo offline, sin anuncios.</p>
   </div>
 
   <div class="feat">
-    <div><b>MÚSICA</b><span>MP3 con carátula y etiquetas</span></div>
-    <div><b>VIDEOS</b><span>Hasta 4K, sin anuncios</span></div>
-    <div><b>OFFLINE</b><span>Escuchá sin internet</span></div>
-    <div><b>2DO PLANO</b><span>Sigue sonando en otras apps</span></div>
-    <div><b>ECUALIZADOR</b><span>Presets: graves, rock, pop, agudos</span></div>
-    <div><b>COLA</b><span>Favoritos, historial y cola</span></div>
+    <div><b data-i18n="f1_t">MÚSICA</b><span data-i18n="f1_s">MP3 con carátula y etiquetas</span></div>
+    <div><b data-i18n="f2_t">VIDEOS</b><span data-i18n="f2_s">Hasta 4K, sin anuncios</span></div>
+    <div><b data-i18n="f3_t">OFFLINE</b><span data-i18n="f3_s">Escuchá sin internet</span></div>
+    <div><b data-i18n="f4_t">2DO PLANO</b><span data-i18n="f4_s">Sigue sonando en otras apps</span></div>
+    <div><b data-i18n="f5_t">ECUALIZADOR</b><span data-i18n="f5_s">Presets: graves, rock, pop, agudos</span></div>
+    <div><b data-i18n="f6_t">COLA</b><span data-i18n="f6_s">Favoritos, historial y cola</span></div>
   </div>
 
-  <h2>Así se ve</h2>
-  <p class="sub">Capturas reales de la app. Tocá una para verla en grande.</p>
+  <h2 data-i18n="gallery_title">Así se ve</h2>
+  <p class="sub" data-i18n="gallery_sub">Capturas reales de la app. Tocá una para verla en grande.</p>
 
   <div class="gal" id="gal">
-    <figure class="reveal"><div class="shot"><img src="img/s01.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Pantalla de inicio con los videos en tendencia"><span class="n">01</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Explorá lo que es tendencia</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s02.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Menú para reproducir, encolar o descargar un video"><span class="n">02</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Elegí qué hacer con cada video</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s03.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Lista de descargas con botones de reproducir y descargar"><span class="n">03</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Descargá videos y música</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s04.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Pantalla de música descargada para escuchar sin internet"><span class="n">04</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Escuchá sin internet</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s05.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Reproductor a pantalla completa con carátula y controles"><span class="n">05</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Reproductor completo</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s06.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Menú de pulsado largo con favoritos, cola, descargar y ecualizador"><span class="n">06</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Mantené pulsado para más</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s07.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Tarjeta de reproducción en la barra de notificaciones"><span class="n">07</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Sigue en segundo plano</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s08.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Controles de música en la pantalla bloqueada"><span class="n">08</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Controlá desde la notificación</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s09.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Ajustes con el selector de tamaño de letra y la opción Muy grande marcada"><span class="n">09</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Agrandá la letra a tu gusto</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s10.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Pieza de la app: cero anuncios, cero suscripciones"><span class="n">10</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Sin anuncios ni suscripciones</figcaption></figure>
-    <figure class="reveal"><div class="shot"><img src="img/s11.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Pieza de cierre con los beneficios y el botón de descarga"><span class="n">11</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption>Gratis, sin registro</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s01.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Pantalla de inicio con los videos en tendencia"><span class="n">01</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g1">Explorá lo que es tendencia</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s02.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Menú para reproducir, encolar o descargar un video"><span class="n">02</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g2">Elegí qué hacer con cada video</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s03.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Lista de descargas con botones de reproducir y descargar"><span class="n">03</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g3">Descargá videos y música</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s04.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Pantalla de música descargada para escuchar sin internet"><span class="n">04</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g4">Escuchá sin internet</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s05.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Reproductor a pantalla completa con carátula y controles"><span class="n">05</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g5">Reproductor completo</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s06.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Menú de pulsado largo con favoritos, cola, descargar y ecualizador"><span class="n">06</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g6">Mantené pulsado para más</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s07.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Tarjeta de reproducción en la barra de notificaciones"><span class="n">07</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g7">Sigue en segundo plano</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s08.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Controles de música en la pantalla bloqueada"><span class="n">08</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g8">Controlá desde la notificación</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s09.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Ajustes con el selector de tamaño de letra y la opción Muy grande marcada"><span class="n">09</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g9">Agrandá la letra a tu gusto</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s10.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Pieza de la app: cero anuncios, cero suscripciones"><span class="n">10</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g10">Sin anuncios ni suscripciones</figcaption></figure>
+    <figure class="reveal"><div class="shot"><img src="img/s11.jpg" width="640" height="1137" loading="lazy" decoding="async" alt="Pieza de cierre con los beneficios y el botón de descarga"><span class="n">11</span><span class="zoom" aria-hidden="true">⤢</span></div><figcaption data-i18n="g11">Gratis, sin registro</figcaption></figure>
   </div>
 
-  <h2>Para compartir</h2>
-  <p class="sub">Piezas cuadradas para grupos y redes.</p>
+  <h2 data-i18n="share_title">Para compartir</h2>
+  <p class="sub" data-i18n="share_sub">Piezas cuadradas para grupos y redes.</p>
   <div class="grid sq" id="sqgrid">
-    <figure class="reveal"><img src="img/g1.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Poster con todos los beneficios de la app"><figcaption>Todo en una app</figcaption></figure>
-    <figure class="reveal"><img src="img/g2.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Poster de música gratis con el reproductor"><figcaption>Música gratis</figcaption></figure>
-    <figure class="reveal"><img src="img/g3.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Poster de videos sin anuncios con la búsqueda"><figcaption>Videos sin anuncios</figcaption></figure>
+    <figure class="reveal"><img src="img/g1.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Poster con todos los beneficios de la app"><figcaption data-i18n="p1">Todo en una app</figcaption></figure>
+    <figure class="reveal"><img src="img/g2.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Poster de música gratis con el reproductor"><figcaption data-i18n="p2">Música gratis</figcaption></figure>
+    <figure class="reveal"><img src="img/g3.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Poster de videos sin anuncios con la búsqueda"><figcaption data-i18n="p3">Videos sin anuncios</figcaption></figure>
   </div>
 
   <p class="foot">
-    <a href="https://github.com/Jonayo/jonayodownloader-apk/releases">Todas las versiones</a> ·
-    <a href="../">Volver al inicio</a><br>
-    Requiere Android 7.0 o superior · Actualizaciones automáticas desde la app
+    <a href="https://github.com/Jonayo/jonayodownloader-apk/releases" data-i18n="foot_versions">Todas las versiones</a> ·
+    <a href="../" data-i18n="foot_back">Volver al inicio</a><br>
+    <span data-i18n="foot_req">Requiere Android 7.0 o superior · Actualizaciones automáticas desde la app</span>
   </p>
 </main>
 
 <a class="cta" href="https://github.com/Jonayo/jonayodownloader-apk/releases/download/v3.0.29/JYDownloader-v3.0.29.apk">
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-  Descarga gratis - Android
+  <span data-i18n="cta">Descarga gratis - Android</span>
 </a>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visor de capturas">
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visor de capturas" data-i18n-aria="gallery_title">
   <span class="counter" id="lbcount">1 / 1</span>
-  <button class="close" id="lbclose" aria-label="Cerrar">✕</button>
-  <button class="prev" id="lbprev" aria-label="Anterior">‹</button>
+  <button class="close" id="lbclose" aria-label="Cerrar" data-i18n-aria="lb_close">✕</button>
+  <button class="prev" id="lbprev" aria-label="Anterior" data-i18n-aria="lb_prev">‹</button>
   <img id="lbimg" alt="">
-  <button class="next" id="lbnext" aria-label="Siguiente">›</button>
+  <button class="next" id="lbnext" aria-label="Siguiente" data-i18n-aria="lb_next">›</button>
   <p class="cap" id="lbcap"></p>
 </div>
 
+<script src="../lang.js"></script>
 <script>
 (function () {
   var figs = [].slice.call(document.querySelectorAll('#gal figure, #sqgrid figure'));

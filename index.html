@@ -62,6 +62,39 @@
   }
   @keyframes blink{ 50%{opacity:0;} }
 
+  .lang-switch{
+    position:fixed;
+    right:14px;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    z-index:900;
+    display:inline-flex;
+    align-items:center;
+    gap:2px;
+    margin:0;
+    padding:3px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(8,8,11,.88);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    border-radius:22px;
+    box-shadow:0 6px 18px rgba(0,0,0,.28);
+  }
+  .lang-btn{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:11px;
+    line-height:1;
+    color:#c9c9c3;
+    background:transparent;
+    border:none;
+    padding:7px 9px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .lang-btn:hover{ color:#fff; }
+  .lang-btn[aria-pressed="true"]{ background:var(--accent); color:var(--accent-ink); }
+
   main{
     max-width:720px;
     margin:0 auto;
@@ -654,12 +687,17 @@
 
 <header class="hero">
   <img class="logo-main clickable" src="jonayo-logo.png" alt="Jonayo" data-large="jonayo-logo-large.png">
+  <div class="lang-switch" role="group" aria-label="Idioma / Language / Sprache">
+    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button>
+  </div>
 </header>
 
 <nav class="tabs">
-  <button class="tab active" data-page="inicio">INICIO</button>
-  <button class="tab" data-page="servicios">SERVICIOS</button>
-  <a class="tab" href="presentacion/">APP</a>
+  <button class="tab active" data-page="inicio" data-i18n="tab_inicio">INICIO</button>
+  <button class="tab" data-page="servicios" data-i18n="tab_servicios">SERVICIOS</button>
+  <a class="tab" href="presentacion/" data-i18n="tab_app">APP</a>
 </nav>
 
 <main>
@@ -668,45 +706,45 @@
   </div>
   <div id="page-servicios" class="page">
     <div class="svc-wrap">
-      <h1 class="svc-title">Servicios Remotos — Computadoras</h1>
-      <p class="svc-sub">Asistencia a distancia, rápida y segura</p>
+      <h1 class="svc-title" data-i18n="svc_title">Servicios Remotos — Computadoras</h1>
+      <p class="svc-sub" data-i18n="svc_sub">Asistencia a distancia, rápida y segura</p>
       <ul class="svc-list">
-        <li>Mantenimiento de sistema</li>
-        <li>Activación de Windows</li>
-        <li>Drivers</li>
-        <li>Programas</li>
-        <li>Limpieza de virus</li>
-        <li>Mejoras y optimizaciones</li>
+        <li data-i18n="svc_1">Mantenimiento de sistema</li>
+        <li data-i18n="svc_2">Activación de Windows</li>
+        <li data-i18n="svc_3">Drivers</li>
+        <li data-i18n="svc_4">Programas</li>
+        <li data-i18n="svc_5">Limpieza de virus</li>
+        <li data-i18n="svc_6">Mejoras y optimizaciones</li>
       </ul>
-      <div class="svc-price">Precio: 30 USDT</div>
-      <div class="svc-peso">PESOS ARGENTINOS: $35.000</div>
+      <div class="svc-price" data-i18n="svc_price">Precio: 30 USDT</div>
+      <div class="svc-peso" data-i18n="svc_peso">PESOS ARGENTINOS: $35.000</div>
       <div class="svc-wa">
         <a class="btn-wa" href="https://wa.me/541138939654" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Contactar por WhatsApp
+          <span data-i18n="svc_wa">Contactar por WhatsApp</span>
         </a>
       </div>
     </div>
 
     <section class="featured-service" aria-labelledby="servicio-explorer-title">
       <div class="featured-service-head">
-        <h2 id="servicio-explorer-title">Servicio especializado</h2>
-        <p>Solución definitiva sin perder datos</p>
+        <h2 id="servicio-explorer-title" data-i18n="feat_title">Servicio especializado</h2>
+        <p data-i18n="feat_sub">Solución definitiva sin perder datos</p>
       </div>
       <div id="servicio-explorer-copy"></div>
     </section>
 
     <div class="lic-wrap">
-      <h2 class="lic-title">ACTIVACIONES / LICENCIAS</h2>
-      <p class="lic-sub">Activación y licencias oficiales para herramientas de servicio técnico</p>
+      <h2 class="lic-title" data-i18n="lic_title">ACTIVACIONES / LICENCIAS</h2>
+      <p class="lic-sub" data-i18n="lic_sub">Activación y licencias oficiales para herramientas de servicio técnico</p>
       <div class="lic-card">
         <img class="lic-logo" src="logo-unlocktool.png" alt="UnlockTool">
         <div class="lic-info">
           <div class="lic-name">UNLOCKTOOL</div>
           <ul class="lic-prices">
-            <li>3 Meses: <b>24.5 USDT</b></li>
-            <li>6 Meses: <b>33.5 USDT</b></li>
-            <li>12 Meses: <b>50.5 USDT</b></li>
+            <li><span data-i18n="mes3">3 Meses</span>: <b>24.5 USDT</b></li>
+            <li><span data-i18n="mes6">6 Meses</span>: <b>33.5 USDT</b></li>
+            <li><span data-i18n="mes12">12 Meses</span>: <b>50.5 USDT</b></li>
           </ul>
         </div>
       </div>
@@ -715,7 +753,7 @@
         <div class="lic-info">
           <div class="lic-name">CHIMERA TOOL</div>
           <ul class="lic-prices">
-            <li>Licencia PRO: <b>155.72 USDT</b></li>
+            <li><span data-i18n="lic_pro">Licencia PRO</span>: <b>155.72 USDT</b></li>
           </ul>
         </div>
       </div>
@@ -724,9 +762,9 @@
         <div class="lic-info">
           <div class="lic-name">TSM-PRO</div>
           <ul class="lic-prices">
-            <li>3 Meses: <b>34 USDT</b></li>
-            <li>6 Meses: <b>44 USDT</b></li>
-            <li>12 Meses: <b>54 USDT</b></li>
+            <li><span data-i18n="mes3">3 Meses</span>: <b>34 USDT</b></li>
+            <li><span data-i18n="mes6">6 Meses</span>: <b>44 USDT</b></li>
+            <li><span data-i18n="mes12">12 Meses</span>: <b>54 USDT</b></li>
           </ul>
         </div>
       </div>
@@ -735,9 +773,9 @@
         <div class="lic-info">
           <div class="lic-name">AMT</div>
           <ul class="lic-prices">
-            <li>3 Meses: <b>19 USDT</b></li>
-            <li>6 Meses: <b>26.2 USDT</b></li>
-            <li>12 Meses: <b>37 USDT</b></li>
+            <li><span data-i18n="mes3">3 Meses</span>: <b>19 USDT</b></li>
+            <li><span data-i18n="mes6">6 Meses</span>: <b>26.2 USDT</b></li>
+            <li><span data-i18n="mes12">12 Meses</span>: <b>37 USDT</b></li>
           </ul>
         </div>
       </div>
@@ -747,12 +785,12 @@
           <div class="lic-name">BORNEO SCHEMATICS</div>
           <table class="lic-plan">
             <thead>
-              <tr><th></th><th class="usd">1 Usuario</th><th class="usd">2 Usuarios</th></tr>
+              <tr><th></th><th class="usd" data-i18n="user1">1 Usuario</th><th class="usd" data-i18n="user2">2 Usuarios</th></tr>
             </thead>
             <tbody>
-              <tr><th>3 Meses</th><td class="usd"><b>19 USDT</b></td><td class="usd"><b>30 USDT</b></td></tr>
-              <tr><th>6 Meses</th><td class="usd"><b>30.5 USDT</b></td><td class="usd"><b>45.5 USDT</b></td></tr>
-              <tr><th>12 Meses</th><td class="usd"><b>46 USDT</b></td><td class="usd"><b>61 USDT</b></td></tr>
+              <tr><th data-i18n="mes3">3 Meses</th><td class="usd"><b>19 USDT</b></td><td class="usd"><b>30 USDT</b></td></tr>
+              <tr><th data-i18n="mes6">6 Meses</th><td class="usd"><b>30.5 USDT</b></td><td class="usd"><b>45.5 USDT</b></td></tr>
+              <tr><th data-i18n="mes12">12 Meses</th><td class="usd"><b>46 USDT</b></td><td class="usd"><b>61 USDT</b></td></tr>
             </tbody>
           </table>
         </div>
@@ -761,7 +799,7 @@
   </div>
 </main>
 
-<footer>© jonayo — 2026
+<footer><span data-i18n="footer_year">© jonayo — 2026</span>
 <div class="social-row">
   <a class="soc-btn s-yt" href="https://www.youtube.com/@JonayoOficial/shorts" target="_blank" rel="noopener" aria-label="YouTube Shorts" title="YouTube Shorts">
     <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
@@ -785,6 +823,11 @@
   <span class="close" aria-label="Cerrar">&times;</span>
   <img src="" alt="">
 </div>
+
+<script src="i18n.js"></script>
+<script src="i18n-posts-en.js"></script>
+<script src="i18n-posts-de.js"></script>
+<script src="i18n-runtime.js"></script>
 
 <script>
 /* ============================================================
@@ -818,6 +861,12 @@
    Para un servicio usá "service": { price, gallery, contactHeading,
    contactText, buttons }. No necesita downloadUrl/downloadLabel y muestra
    sus propios botones de contacto.
+
+   IDIOMAS (ES / EN / DE):
+     El español vive acá. Las traducciones están en i18n-posts-en.js y
+     i18n-posts-de.js, con el mismo "id" como clave. Lo que falte se
+     muestra en español. Los textos fijos del menú y servicios están
+     en i18n.js. No hay que tocar nada más.
    ============================================================ */
 const POSTS = [
   {
@@ -1009,11 +1058,12 @@ function renderFeed(){
   feed.innerHTML = "";
 
   if (POSTS.length === 0){
-    feed.innerHTML = '<div class="empty">Todavía no hay publicaciones.</div>';
+    feed.innerHTML = '<div class="empty">' + escapeHtml(window.JT('empty')) + '</div>';
     return;
   }
 
-  const sorted = [...POSTS].sort((a,b) => new Date(b.date) - new Date(a.date));
+  var sorted = POSTS.map(function (p) { return window.JP(p); })
+                    .sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
 
   sorted.forEach((post, i) => {
     const el = document.createElement('article');
@@ -1023,9 +1073,9 @@ function renderFeed(){
 
     let badge = "";
     if (i === 0){
-      badge = '<span class="latest-badge"><span class="ping"></span>último</span>';
+      badge = '<span class="latest-badge"><span class="ping"></span>' + escapeHtml(window.JT('latest')) + '</span>';
     } else if (post.updated){
-      badge = '<span class="latest-badge" style="background:var(--blue);color:#fff;">actualizado</span>';
+      badge = '<span class="latest-badge" style="background:var(--blue);color:#fff;">' + escapeHtml(window.JT('updated')) + '</span>';
     }
 
     const image = post.image
@@ -1052,8 +1102,8 @@ function renderFeed(){
       .map(b => {
         const key = String(b).toLowerCase();
         let cls = "title-badge";
-        if (key.indexOf("nuevo") >= 0) cls += " badge-nuevo";
-        else if (key.indexOf("gratis") >= 0 || key.indexOf("free") >= 0) cls += " badge-gratis";
+        if (key.indexOf("nuevo") >= 0 || key.indexOf("new") >= 0 || key.indexOf("neu") >= 0) cls += " badge-nuevo";
+        else if (key.indexOf("gratis") >= 0 || key.indexOf("free") >= 0 || key.indexOf("kostenlos") >= 0) cls += " badge-gratis";
         return '<span class="' + cls + '">' + escapeHtml(b) + '</span>';
       })
       .join('');
@@ -1069,9 +1119,9 @@ function renderFeed(){
     const service = post.service
       ? '<div class="service-details">' +
         '<div class="service-gallery">' +
-        post.service.gallery.map((g, index) => '<figure><img class="clickable" src="' + escapeHtml(g.src) + '" data-large="' + escapeHtml(g.src) + '" alt="' + escapeHtml(g.alt) + '" loading="lazy"><figcaption>' + (index === 0 ? 'Español' : 'English') + '</figcaption></figure>').join('') +
+        post.service.gallery.map((g, index) => '<figure><img class="clickable" src="' + escapeHtml(g.src) + '" data-large="' + escapeHtml(g.src) + '" alt="' + escapeHtml(g.alt) + '" loading="lazy"><figcaption>' + escapeHtml(window.JT(index === 0 ? 'caption_es' : 'caption_en')) + '</figcaption></figure>').join('') +
         '</div>' +
-        '<div class="service-price">Precio: ' + escapeHtml(post.service.price) + '</div>' +
+        '<div class="service-price">' + escapeHtml(window.JT('price')) + ': ' + escapeHtml(post.service.price) + '</div>' +
         '<div class="license"><span class="blk-title">' + escapeHtml(post.service.contactHeading) + '</span>' +
         '<p>' + escapeHtml(post.service.contactText) + '</p>' +
         '<div class="cta-row">' +
@@ -1083,8 +1133,8 @@ function renderFeed(){
       ? service
       : '<a class="download-btn" href="' + escapeHtml(post.downloadUrl) + '">' + escapeHtml(post.downloadLabel) + '</a>' +
         (post.downloadFallback
-          ? '<div style="margin-top:10px;text-align:center;font-size:12px;opacity:.75">Si el enlace da error, ' +
-            '<a href="' + escapeHtml(post.downloadFallback) + '" style="text-decoration:underline">abrí la página de descargas</a>.</div>'
+          ? '<div style="margin-top:10px;text-align:center;font-size:12px;opacity:.75">' + escapeHtml(window.JT('download_error')) + ' ' +
+            '<a href="' + escapeHtml(post.downloadFallback) + '" style="text-decoration:underline">' + escapeHtml(window.JT('download_page')) + '</a>.</div>'
           : '');
 
     const body = post.intro || post.features || post.blocks
@@ -1122,8 +1172,7 @@ function renderFeed(){
 }
 
 function formatDate(dateStr){
-  const d = new Date(dateStr + "T00:00:00");
-  return d.toLocaleDateString('es-ES', { day:'numeric', month:'short', year:'numeric' });
+  return window.JFormatDate(dateStr);
 }
 
 function escapeHtml(str){
@@ -1132,18 +1181,21 @@ function escapeHtml(str){
   return div.innerHTML;
 }
 
+window.renderFeed = renderFeed;
 renderFeed();
 
 /* Copia el servicio destacado a la pestaña Servicios desde el POST original. */
-(function(){
+window.renderFeaturedCopy = function(){
   var original = document.querySelector('.post[data-post-id="servicio-limpieza-explorer"]');
   var target = document.getElementById('servicio-explorer-copy');
   if (!original || !target) return;
+  target.innerHTML = '';
   var copy = original.cloneNode(true);
   copy.removeAttribute('style');
-  copy.setAttribute('aria-label', 'Servicio de limpieza y desinfección de explorer (32bits).exe');
+  copy.setAttribute('aria-label', window.JT('feat_title'));
   target.appendChild(copy);
-})();
+};
+window.renderFeaturedCopy();
 
 /* Pestañas Inicio / Servicios */
 (function(){
@@ -1189,10 +1241,11 @@ document.addEventListener('keydown', (e) => {
   var v = document.getElementById('visits');
   if (!v) return;
   var url = 'https://countapi.mileshilliard.com/api/v1/hit/Jonayo_jonayo_visits';
+  window.__jonayoVisits = null;
   fetch(url)
     .then(function(r){ return r.json(); })
-    .then(function(d){ v.textContent = 'Visitas: ' + d.value; })
-    .catch(function(){ v.textContent = 'Visitas: —'; })
+    .then(function(d){ window.__jonayoVisits = d.value; v.textContent = window.JT('visits') + ': ' + d.value; })
+    .catch(function(){ v.textContent = window.JT('visits') + ': —'; })
     .finally(function(){ v.classList.add('ready'); });
 })();
 </script>

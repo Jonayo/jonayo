@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-page="dl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,30 +36,34 @@ main{max-width:780px;margin:0 auto;padding:20px 16px 80px}
 </style>
 </head>
 <body>
-<div class="hero"><h1><span>J</span> Downloader</h1><p>Busca, reproduce sin anuncios y descarga — hasta 4K · MP4 / MP3</p></div>
+<div class="hero"><h1><span>J</span> Downloader</h1>
+<p data-i18n="tagline">Busca, reproduce sin anuncios y descarga — hasta 4K · MP4 / MP3</p>
+<div class="lang-switch" role="group" aria-label="Idioma / Language / Sprache"><button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button><button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button><button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button></div></div>
 <main>
-  <div class="search-wrap"><span>🔍</span><input id="q" type="text" placeholder="Buscar videos en YouTube..."><button class="btn" id="btn-search" onclick="buscar()">Buscar</button></div>
+  <div class="search-wrap"><span>🔍</span><input id="q" type="text" placeholder="Buscar videos en YouTube..." data-i18n-ph="placeholder"><button class="btn" id="btn-search" onclick="buscar()" data-i18n="btn_search">Buscar</button></div>
   <div class="chips" id="chips">
-    <button class="chip" data-q="videos trending argentina 2026">🔥 Tendencias</button>
-    <button class="chip" data-q="videos musicales 2026">🎵 Videos Musicales</button>
-    <button class="chip" data-q="mejores momentos gaming">🎮 Gaming</button>
-    <button class="chip" data-q="noticias de hoy">📰 Noticias</button>
-    <button class="chip" data-q="en vivo ahora">🔴 En directo</button>
+    <button class="chip" data-q-es="videos trending argentina 2026" data-q-en="trending videos 2026" data-q-de="trending videos 2026">🔥 <span data-i18n="chip_trending">Tendencias</span></button>
+    <button class="chip" data-q-es="videos musicales 2026" data-q-en="music videos 2026" data-q-de="musikvideos 2026">🎵 <span data-i18n="chip_music">Videos Musicales</span></button>
+    <button class="chip" data-q-es="mejores momentos gaming" data-q-en="best gaming moments" data-q-de="gaming highlights">🎮 <span data-i18n="chip_gaming">Gaming</span></button>
+    <button class="chip" data-q-es="noticias de hoy" data-q-en="news today" data-q-de="nachrichten heute">📰 <span data-i18n="chip_news">Noticias</span></button>
+    <button class="chip" data-q-es="en vivo ahora" data-q-en="live now" data-q-de="live jetzt">🔴 <span data-i18n="chip_live">En directo</span></button>
   </div>
-  <div class="status" id="status">Tip: pega un link de YouTube o busca por nombre.</div>
+  <div class="status" id="status" data-i18n="tip">Tip: pega un link de YouTube o busca por nombre.</div>
   <div class="results" id="results"></div>
-  <div class="foot"><a href="https://github.com/Jonayo/jonayodownloader-apk/releases/download/v3.0.29/JYDownloader-v3.0.29.apk">Descargar APK Android</a> · <a href="/">Volver al inicio</a></div>
+  <div class="foot"><a href="https://github.com/Jonayo/jonayodownloader-apk/releases/download/v3.0.29/JYDownloader-v3.0.29.apk" data-i18n="dl_apk">Descargar APK Android</a> · <a href="/" data-i18n="back">Volver al inicio</a></div>
 </main>
 <div class="modal" id="modal" onclick="if(event.target===this) cerrar()">
   <div class="modal-card">
     <h3 id="m-title" style="font-size:16px;line-height:1.3"></h3>
     <p id="m-chan" style="font-size:12.5px;color:var(--muted);margin-top:4px"></p>
-    <div class="player-wrap" id="m-player-wrap" style="display:none"><video id="m-video" controls playsinline></video><p style="font-size:11px;color:var(--muted);font-family:'Space Mono',monospace;margin-top:6px">Reproducción sin anuncios — stream directo</p></div>
+    <div class="player-wrap" id="m-player-wrap" style="display:none"><video id="m-video" controls playsinline></video><p style="font-size:11px;color:var(--muted);font-family:'Space Mono',monospace;margin-top:6px"><span data-i18n="preview_note">Reproducción sin anuncios — stream directo</span></p></div>
     <div id="m-qualities" style="margin-top:14px"></div>
-    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-ghost" onclick="cerrar()" style="flex:1">Cerrar</button></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-ghost" onclick="cerrar()" style="flex:1" data-i18n="close">Cerrar</button></div>
   </div>
 </div>
+<script src="../lang.js"></script>
 <script>
+var T = function (k, f) { return (window.JT ? window.JT(k, f) : f); };
 const $=id=>document.getElementById(id);
 function esc(s){const d=document.createElement('div'); d.textContent=s; return d.innerHTML;}
 function vidFromUrl(u){const m=u.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/); return m?m[1]:null;}
@@ -68,23 +72,23 @@ document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{ $
 
 async function buscar(){
   const q=$('q').value.trim(), status=$('status'), results=$('results');
-  if(!q){status.textContent='Escribe algo para buscar.';return;}
-  status.textContent='Buscando...'; results.innerHTML='';
+  if(!q){status.textContent=T('need_query','Escribe algo para buscar.');return;}
+  status.textContent=T('searching','Buscando...'); results.innerHTML='';
   try{
-    if(q.includes('youtu')){ abrirModal({title:q,channel:'',duration:'',thumb:'',url:q}); status.textContent='Link detectado — elige calidad.'; return;}
+    if(q.includes('youtu')){ abrirModal({title:q,channel:'',duration:'',thumb:'',url:q}); status.textContent=T('link_detected','Link detectado — elige calidad.'); return;}
     const r=await fetch('/api/search?q='+encodeURIComponent(q));
     const j=await r.json();
     if(!r.ok) throw new Error(j.error||'Error');
     const items=j.items||[];
-    if(!items.length){status.textContent='Sin resultados.';return;}
-    status.textContent=items.length+' resultados';
+    if(!items.length){status.textContent=T('no_results','Sin resultados.');return;}
+    status.textContent=items.length+' '+T('results','resultados');
     items.forEach(it=>{
       const el=document.createElement('div'); el.className='card-result';
-      el.innerHTML=`<img class="thumb" src="${it.thumb||''}" loading="lazy" onerror="this.style.background='#222'"><div class="info"><h3>${esc(it.title)}</h3><div class="meta">${esc(it.duration||'')} · ${esc(it.channel||'')}</div><div style="margin-top:8px"><span style="font-family:Space Mono,monospace;font-size:12px;background:var(--ink);color:var(--paper);padding:2px 7px;border-radius:4px">▶ Reproducir</span> <span style="font-family:Space Mono,monospace;font-size:12px;background:var(--accent);color:var(--accent-ink);padding:2px 7px;border-radius:4px;margin-left:6px">⬇ Descargar</span></div></div>`;
+      el.innerHTML=`<img class="thumb" src="${it.thumb||''}" loading="lazy" onerror="this.style.background='#222'"><div class="info"><h3>${esc(it.title)}</h3><div class="meta">${esc(it.duration||'')} · ${esc(it.channel||'')}</div><div style="margin-top:8px"><span style="font-family:Space Mono,monospace;font-size:12px;background:var(--ink);color:var(--paper);padding:2px 7px;border-radius:4px">▶ ${esc(T('play','Reproducir'))}</span> <span style="font-family:Space Mono,monospace;font-size:12px;background:var(--accent);color:var(--accent-ink);padding:2px 7px;border-radius:4px;margin-left:6px">⬇ ${esc(T('download','Descargar'))}</span></div></div>`;
       el.onclick=()=>abrirModal(it);
       results.appendChild(el);
     });
-  }catch(e){ status.textContent='Error: '+(e.message||e); }
+  }catch(e){ status.textContent=T('error','Error')+': '+(e.message||e); }
 }
 
 async function fetchViaPiped(videoId){
@@ -115,9 +119,9 @@ async function fetchViaPiped(videoId){
 }
 
 async function abrirModal(it){
-  $('m-title').textContent=it.title||'Video';
+  $('m-title').textContent=it.title||T('video','Video');
   $('m-chan').textContent=(it.channel||'')+(it.duration?' · '+it.duration:'');
-  const box=$('m-qualities'); box.innerHTML='<p style="font-family:Space Mono,monospace;font-size:12.5px;color:var(--muted)">Detectando calidades disponibles...</p>';
+  const box=$('m-qualities'); box.innerHTML='<p style="font-family:Space Mono,monospace;font-size:12.5px;color:var(--muted)">'+esc(T('detecting','Detectando calidades disponibles...'))+'</p>';
   const wrap=$('m-player-wrap'); wrap.style.display='none';
   const video=$('m-video');
   $('modal').classList.add('open');
@@ -139,10 +143,10 @@ async function abrirModal(it){
     }
     box.innerHTML='';
     const first=(j.formats||[]).find(f=>f.vcodec!=='none' && f.url);
-    if(first){ video.src=first.url; video.crossOrigin='anonymous'; wrap.style.display='block'; video.onerror=()=>{ wrap.innerHTML='<p style="font-size:12px;color:var(--muted)">La previsualización está bloqueada. Usa el botón Descargar.</p>'; }; }
+    if(first){ video.src=first.url; video.crossOrigin='anonymous'; wrap.style.display='block'; video.onerror=()=>{ wrap.innerHTML='<p style="font-size:12px;color:var(--muted)">'+esc(T('preview_blocked','La previsualización está bloqueada. Usa el botón Descargar.'))+'</p>'; }; }
     (j.formats||[]).forEach(f=>{
       const b=document.createElement('button'); b.className='q-btn';
-      b.innerHTML=`<span>${esc(f.quality)} · ${esc((f.ext||'mp4').toUpperCase())}</span><span style="color:var(--accent)">⬇ Descargar</span>`;
+      b.innerHTML=`<span>${esc(f.quality)} · ${esc((f.ext||'mp4').toUpperCase())}</span><span style="color:var(--accent)">⬇ ${esc(T('download','Descargar'))}</span>`;
       b.onclick=()=>{
         if(f.url){
           const a=document.createElement('a'); a.href=f.url; a.target='_blank'; a.download=''; a.click();
@@ -151,12 +155,26 @@ async function abrirModal(it){
       };
       box.appendChild(b);
     });
-    if(!(j.formats||[]).length) box.innerHTML='<p style="color:var(--muted);font-size:13px">No se encontraron calidades.</p>';
+    if(!(j.formats||[]).length) box.innerHTML='<p style="color:var(--muted);font-size:13px">'+esc(T('no_qualities','No se encontraron calidades.'))+'</p>';
   }catch(e){
-    box.innerHTML='<p style="color:#c00;font-size:13px">Error: '+esc(e.message||e)+'</p><p style="font-size:12px;color:var(--muted);margin-top:8px">Probá con otro video o usa la <a href="https://github.com/Jonayo/jonayodownloader-apk/releases/download/v3.0.29/JYDownloader-v3.0.29.apk">APK Android</a>.</p>';
+    box.innerHTML='<p style="color:#c00;font-size:13px">'+esc(T('error','Error'))+': '+esc(e.message||e)+'</p><p style="font-size:12px;color:var(--muted);margin-top:8px">'+esc(T('try_other','Probá con otro video o usa la'))+' <a href="https://github.com/Jonayo/jonayodownloader-apk/releases/download/v3.0.29/JYDownloader-v3.0.29.apk">APK Android</a>.</p>';
   }
 }
 function cerrar(){ $('modal').classList.remove('open'); const v=$('m-video'); v.pause(); v.removeAttribute('src'); }
+
+/* Cada idioma busca con sus propias palabras en los chips rapidos. */
+function syncChips(lang){
+  document.querySelectorAll('.chip').forEach(function(c){
+    var q = c.getAttribute('data-q-' + lang);
+    if (q) c.setAttribute('data-q', q);
+  });
+}
+window.onJonayoLanguage = syncChips;
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function(){ syncChips(window.JONAYO_LANG); });
+} else {
+  syncChips(window.JONAYO_LANG);
+}
 </script>
 </body>
 </html>
